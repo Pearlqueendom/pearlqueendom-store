@@ -244,12 +244,28 @@
           title.dataset.en = content.heroTitle;
           if (language === "en") title.textContent = content.heroTitle;
         }
+        
+        if (content.heroEyebrow) {
+  const eyebrow = document.querySelector(".hero-copy .eyebrow");
+  if (eyebrow) {
+    eyebrow.dataset.en = content.heroEyebrow;
+    if (language === "en") eyebrow.textContent = content.heroEyebrow;
+  }
+}
 
         if (content.heroText) {
           const description = document.querySelector(".hero-copy p");
           description.dataset.en = content.heroText;
           if (language === "en") description.textContent = content.heroText;
         }
+
+        if (content.heroButtonText) {
+  const button = document.querySelector(".hero-copy .primary-btn");
+  if (button) {
+    button.dataset.en = content.heroButtonText;
+    if (language === "en") button.textContent = content.heroButtonText;
+  }
+}
 
         if (content.heroImage) {
           try {
