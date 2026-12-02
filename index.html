@@ -615,13 +615,14 @@ document.getElementById("checkoutBtn").addEventListener("click", () => {
   ).join("\n");
 
   const total = cart.reduce((n, p) => n + p.price * p.qty, 0);
-
+  const orderReference = "PQ-" + Date.now().toString().slice(-8);
   const paymentLine = paymentMethod === "bKash"
     ? `Payment: bKash\nbKash TrxID: ${bkashTrxId}`
     : "Payment: Cash on Delivery (COD)";
 
   const msg =
-    `PEARL QUEENDOM ORDER\n\n` +
+    `PEARL QUEENDOM ORDER\n` +
+    `Order Reference No: ${orderReference}\n\n` +
     `CUSTOMER DETAILS\n` +
     `Full Name: ${customerName}\n` +
     `Mobile Number: ${customerPhone}\n` +
