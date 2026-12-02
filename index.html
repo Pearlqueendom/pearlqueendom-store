@@ -353,34 +353,53 @@
     document.getElementById("cartClose").addEventListener("click", closeCart);
     document.getElementById("overlay").addEventListener("click", closeCart);
 
-    document.getElementById("checkoutBtn").addEventListener("click", () => {
-      if (!cart.length) {
-        alert(language === "en" ? "Your bag is empty." : "আপনার ব্যাগ খালি।");
-        return;
-      }
+    
+document.getElementById("checkoutBtn").addEventListener("click", () => {
+  if (!cart.length) {
+    alert(language === "en" ? "Your bag is empty." : "আপনার ব্যাগ খালি।");
+    return;
+  }
 
-      if (SHOP_WHATSAPP.includes("X")) {
-        alert(language === "en"
-          ? "WhatsApp checkout is not configured yet. The shop's official WhatsApp number must be added first."
-          : "হোয়াটসঅ্যাপ চেকআউট চালু করতে দোকানের অফিসিয়াল নম্বর যোগ করতে হবে।");
-        return;
-      }
+  if (SHOP_WHATSAPP.includes("X")) {
+    alert(language === "en"
+      ? "WhatsApp checkout is not configured yet. The shop's official WhatsApp number must be added first."
+      : "হোয়াটসঅ্যাপ চেকআউট চালু করতে দোকানের অফিসিয়াল নম্বর যোগ করতে হবে।");
+    return;
+  }
 
-      const lines = cart.map(p =>
-        `${language === "en" ? p.name : (p.bn || p.name)} × ${p.qty} — ${money(p.price * p.qty)}`
-      ).join("\n");
+  const paymentMethod =
+    document.querySelector('input[name="paymentMethod"]:checked')?.value || "COD";
 
-      const total = cart.reduce((n,p) => n + p.price * p.qty, 0);
+  const bkashTrxId =
+    document.getElementById("bkashTrxId").value.trim();
 
-      const msg =
-        `PEARL QUEENDOM order\n${lines}\nSubtotal: ${money(total)}\nPlease confirm delivery charge and payment details.`;
+  if (paymentMethod === "bKash" && !bkashTrxId) {
+    alert(language === "en"
+      ? "Please enter your bKash Transaction ID (TrxID)."
+      : "অনুগ্রহ করে বিকাশ Transaction ID (TrxID) লিখুন।");
+    document.getElementById("bkashTrxId").focus();
+    return;
+  }
 
-      window.open(
-        `https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(msg)}`,
-        "_blank",
-        "noopener"
-      );
-    });
+  const lines = cart.map(p =>
+    `${language === "en" ? p.name : (p.bn || p.name)} × ${p.qty} — ${money(p.price * p.qty)}`
+  ).join("\n");
+
+  const total = cart.reduce((n, p) => n + p.price * p.qty, 0);
+
+  const paymentLine = paymentMethod === "bKash"
+    ? `Payment: bKash\nbKash TrxID: ${bkashTrxId}`
+    : "Payment: Cash on Delivery (COD)";
+
+  const msg =
+    `PEARL QUEENDOM order\n${lines}\nSubtotal: ${money(total)}\n${paymentLine}\nPlease confirm delivery charge before dispatch.`;
+
+  window.open(
+    `https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(msg)}`,
+    "_blank",
+    "noopener"
+  );
+});
 
     document.getElementById("contactWhatsApp").addEventListener("click", e => {
       if (SHOP_WHATSAPP.includes("X")) {
