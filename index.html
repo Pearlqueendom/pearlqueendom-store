@@ -156,7 +156,33 @@
     <div class="cart-top"><h2 data-en="Your bag" data-bn="আপনার ব্যাগ">Your bag</h2><button class="close-btn" id="cartClose" aria-label="Close">×</button></div>
     <div class="cart-items" id="cartItems"><div class="empty" data-en="Your bag is currently empty." data-bn="আপনার ব্যাগ এখন খালি।">Your bag is currently empty.</div></div>
     <div class="cart-total"><span data-en="Subtotal" data-bn="সাবটোটাল">Subtotal</span><span id="cartTotal">৳0</span></div>
-    <p class="checkout-note" data-en="You can place your order directly through WhatsApp. Delivery charges will be confirmed before dispatch." data-bn="হোয়াটসঅ্যাপের মাধ্যমে সরাসরি অর্ডার করতে পারবেন। পাঠানোর আগে ডেলিভারি চার্জ নিশ্চিত করা হবে।">You can place your order directly through WhatsApp. Delivery charges will be confirmed before dispatch.</p>
+    <div class="payment-options">
+  <h3 data-en="Choose your payment method" data-bn="পেমেন্ট পদ্ধতি নির্বাচন করুন">Choose your payment method</h3>
+
+  <label>
+    <input type="radio" name="paymentMethod" value="COD" checked>
+    <span data-en="Cash on Delivery (COD)" data-bn="ক্যাশ অন ডেলিভারি (COD)">Cash on Delivery (COD)</span>
+  </label>
+
+  <label>
+    <input type="radio" name="paymentMethod" value="bKash">
+    <span data-en="bKash" data-bn="বিকাশ">bKash</span>
+  </label>
+
+  <div id="bkashDetails" hidden>
+    <p data-en="Send your payment to this bKash number:" data-bn="এই বিকাশ নম্বরে পেমেন্ট পাঠান:">Send your payment to this bKash number:</p>
+    <strong>01347351431</strong>
+    <p data-en="Enter your bKash Transaction ID (TrxID) below:" data-bn="নিচে আপনার বিকাশ Transaction ID (TrxID) লিখুন:">Enter your bKash Transaction ID (TrxID) below:</p>
+    <input
+      type="text"
+      id="bkashTrxId"
+      placeholder="Enter bKash TrxID"
+      autocomplete="off"
+    >
+  </div>
+</div>
+
+<p class="checkout-note" data-en="You can place your order directly through WhatsApp. Delivery charges will be confirmed before dispatch." data-bn="হোয়াটসঅ্যাপের মাধ্যমে সরাসরি অর্ডার করতে পারবেন। পাঠানোর আগে ডেলিভারি চার্জ নিশ্চিত করা হবে।">You can place your order directly through WhatsApp. Delivery charges will be confirmed before dispatch.</p>
     <button class="primary-btn" style="width:100%" id="checkoutBtn" data-en="Continue to WhatsApp" data-bn="হোয়াটসঅ্যাপে অর্ডার">Continue to WhatsApp</button>
   </aside>
   
@@ -313,6 +339,15 @@
         renderProducts(btn.dataset.filter);
       });
     });
+
+  document.querySelectorAll('input[name="paymentMethod"]').forEach(input => {
+  input.addEventListener("change", () => {
+    const bkashDetails = document.getElementById("bkashDetails");
+    const isBkash = input.value === "bKash" && input.checked;
+
+    bkashDetails.hidden = !isBkash;
+  });
+});
 
     document.getElementById("cartOpen").addEventListener("click", openCart);
     document.getElementById("cartClose").addEventListener("click", closeCart);
