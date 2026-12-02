@@ -159,10 +159,13 @@
     <p class="checkout-note" data-en="Delivery charges will be confirmed before dispatch. WhatsApp checkout will be enabled when the official shop number is configured." data-bn="ডেলিভারি চার্জ পাঠানোর আগে নিশ্চিত করা হবে। দোকানের অফিসিয়াল নম্বর যুক্ত হলে হোয়াটসঅ্যাপ চেকআউট চালু হবে।">Delivery charges will be confirmed before dispatch. WhatsApp checkout will be enabled when the official shop number is configured.</p>
     <button class="primary-btn" style="width:100%" id="checkoutBtn" data-en="Continue to WhatsApp" data-bn="হোয়াটসঅ্যাপে অর্ডার">Continue to WhatsApp</button>
   </aside>
-  <script>
-    // Replace the placeholder with the shop's WhatsApp number in international format, digits only.
+  
+<script>
+    // Replace with the official shop WhatsApp number when ready.
     const SHOP_WHATSAPP = "8801XXXXXXXXX";
-    const products = [
+
+    // Existing sample catalogue remains as a fallback.
+    const sampleProducts = [
       {id:1,name:"Pearl Drop Earrings",bn:"পার্ল ড্রপ ইয়াররিং",category:"earrings",price:850,image:"https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=700&q=85",tag:"New"},
       {id:2,name:"Golden Bloom Necklace",bn:"গোল্ডেন ব্লুম নেকলেস",category:"necklaces",price:1250,image:"https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=85",tag:"Featured"},
       {id:3,name:"Classic Pearl Bracelet",bn:"ক্লাসিক পার্ল ব্রেসলেট",category:"bracelets",price:690,image:"https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=85",tag:""},
@@ -172,39 +175,193 @@
       {id:7,name:"Dainty Gold Bracelet",bn:"ডেইন্টি গোল্ড ব্রেসলেট",category:"bracelets",price:750,image:"https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=700&q=85",tag:""},
       {id:8,name:"Royal Occasion Set",bn:"রয়্যাল অকেশন সেট",category:"sets",price:2250,image:"https://images.unsplash.com/photo-1599459183200-59c7687a0278?auto=format&fit=crop&w=700&q=85",tag:""}
     ];
-    let language="en", cart=[];
-    const money=n=>"৳"+n.toLocaleString("en-BD");
-    function renderProducts(filter="all"){
-      const grid=document.getElementById("productGrid");
-      const list=products.filter(p=>filter==="all"||p.category===filter);
-      grid.innerHTML=list.map(p=>`<article class="product-card"><div class="product-image"><img loading="lazy" src="${p.image}" alt="${p.name}">${p.tag?`<span class="product-tag">${p.tag}</span>`:""}</div><div class="product-info"><h3>${language==="en"?p.name:p.bn}</h3><div class="product-meta"><span class="price">${money(p.price)}</span><button class="add-btn" onclick="addToCart(${p.id})">${language==="en"?"ADD TO BAG":"ব্যাগে যোগ করুন"}</button></div></div></article>`).join("");
+
+    let products = [...sampleProducts];
+    let language = "en";
+    let cart = [];
+
+    const money = n => "৳" + Number(n || 0).toLocaleString("en-BD");
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+      })[char]);
     }
-    function addToCart(id){const p=products.find(x=>x.id===id), found=cart.find(x=>x.id===id);if(found)found.qty++;else cart.push({...p,qty:1});renderCart();openCart();}
-    function renderCart(){
-      document.getElementById("cartCount").textContent=cart.reduce((n,p)=>n+p.qty,0);
-      document.getElementById("cartTotal").textContent=money(cart.reduce((n,p)=>n+p.price*p.qty,0));
-      document.getElementById("cartItems").innerHTML=cart.length?cart.map(p=>`<div class="cart-item"><div><strong>${language==="en"?p.name:p.bn}</strong><small>${p.qty} × ${money(p.price)}</small></div><button class="remove-btn" onclick="removeFromCart(${p.id})">${language==="en"?"Remove":"বাদ দিন"}</button></div>`).join(""):`<div class="empty">${language==="en"?"Your bag is currently empty.":"আপনার ব্যাগ এখন খালি।"}</div>`;
+
+    function renderProducts(filter = "all") {
+      const grid = document.getElementById("productGrid");
+
+      const list = products.filter(p =>
+        filter === "all" ||
+        String(p.category || "").toLowerCase() === filter.toLowerCase()
+      );
+
+      grid.innerHTML = list.map(p => `
+        <article class="product-card">
+          <div class="product-image">
+            <img loading="lazy"
+              src="${escapeHtml(p.image || "")}"
+              alt="${escapeHtml(p.name || "")}">
+            ${p.tag ? `<span class="product-tag">${escapeHtml(p.tag)}</span>` : ""}
+          </div>
+          <div class="product-info">
+            <h3>${escapeHtml(language === "en" ? p.name : (p.bn || p.name))}</h3>
+            <div class="product-meta">
+              <span class="price">${money(p.price)}</span>
+              <button class="add-btn" data-add="${escapeHtml(p.id)}">
+                ${language === "en" ? "ADD TO BAG" : "ব্যাগে যোগ করুন"}
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join("");
     }
-    function removeFromCart(id){cart=cart.filter(p=>p.id!==id);renderCart();}
-    function openCart(){document.getElementById("cartPanel").classList.add("open");document.getElementById("overlay").classList.add("show");}
-    function closeCart(){document.getElementById("cartPanel").classList.remove("open");document.getElementById("overlay").classList.remove("show");}
-    function setLanguage(next){language=next;document.documentElement.lang=next;document.querySelectorAll("[data-en]").forEach(el=>{el.textContent=el.dataset[next]});document.getElementById("languageToggle").textContent=next==="en"?"বাংলা":"English";renderProducts(document.querySelector(".filter-btn.active")?.dataset.filter||"all");renderCart();}
-    document.getElementById("languageToggle").addEventListener("click",()=>setLanguage(language==="en"?"bn":"en"));
-    document.querySelectorAll(".filter-btn").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));btn.classList.add("active");renderProducts(btn.dataset.filter);}));
-    document.getElementById("cartOpen").addEventListener("click",openCart);document.getElementById("cartClose").addEventListener("click",closeCart);document.getElementById("overlay").addEventListener("click",closeCart);
-    document.getElementById("checkoutBtn").addEventListener("click",()=>{
-      if(!cart.length){alert(language==="en"?"Your bag is empty.":"আপনার ব্যাগ খালি।");return;}
-      if(SHOP_WHATSAPP.includes("X")){alert(language==="en"?"WhatsApp checkout is not configured yet. The shop's official WhatsApp number must be added first.":"হোয়াটসঅ্যাপ চেকআউট চালু করতে দোকানের অফিসিয়াল নম্বর যোগ করতে হবে।");return;}
-      const lines=cart.map(p=>`${language==="en"?p.name:p.bn} × ${p.qty} — ${money(p.price*p.qty)}`).join("\n");
-      const total=cart.reduce((n,p)=>n+p.price*p.qty,0);
-      const msg=`PEARL QUEENDOM order\n${lines}\nSubtotal: ${money(total)}\nPlease confirm delivery charge and payment details.`;
-      window.open(`https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(msg)}`,"_blank","noopener");
+
+    function addToCart(id) {
+      const p = products.find(x => String(x.id) === String(id));
+      if (!p) return;
+
+      const found = cart.find(x => String(x.id) === String(id));
+
+      if (found) {
+        found.qty++;
+      } else {
+        cart.push({...p, qty:1});
+      }
+
+      renderCart();
+      openCart();
+    }
+
+    function renderCart() {
+      document.getElementById("cartCount").textContent =
+        cart.reduce((n,p) => n + p.qty, 0);
+
+      document.getElementById("cartTotal").textContent =
+        money(cart.reduce((n,p) => n + p.price * p.qty, 0));
+
+      document.getElementById("cartItems").innerHTML = cart.length
+        ? cart.map(p => `
+          <div class="cart-item">
+            <div>
+              <strong>${escapeHtml(language === "en" ? p.name : (p.bn || p.name))}</strong>
+              <small>${p.qty} × ${money(p.price)}</small>
+            </div>
+            <button class="remove-btn" data-remove="${escapeHtml(p.id)}">
+              ${language === "en" ? "Remove" : "বাদ দিন"}
+            </button>
+          </div>
+        `).join("")
+        : `<div class="empty">${language === "en" ? "Your bag is currently empty." : "আপনার ব্যাগ এখন খালি।"}</div>`;
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(p => String(p.id) !== String(id));
+      renderCart();
+    }
+
+    function openCart() {
+      document.getElementById("cartPanel").classList.add("open");
+      document.getElementById("overlay").classList.add("show");
+    }
+
+    function closeCart() {
+      document.getElementById("cartPanel").classList.remove("open");
+      document.getElementById("overlay").classList.remove("show");
+    }
+
+    function setLanguage(next) {
+      language = next;
+      document.documentElement.lang = next;
+
+      document.querySelectorAll("[data-en]").forEach(el => {
+        el.textContent = el.dataset[next];
+      });
+
+      document.getElementById("languageToggle").textContent =
+        next === "en" ? "বাংলা" : "English";
+
+      renderProducts(
+        document.querySelector(".filter-btn.active")?.dataset.filter || "all"
+      );
+
+      renderCart();
+    }
+
+    document.getElementById("productGrid").addEventListener("click", event => {
+      const button = event.target.closest("[data-add]");
+      if (button) addToCart(button.dataset.add);
     });
-    document.getElementById("contactWhatsApp").addEventListener("click",e=>{if(SHOP_WHATSAPP.includes("X")){e.preventDefault();alert("The official shop WhatsApp number has not been configured yet.");}else{e.currentTarget.href=`https://wa.me/${SHOP_WHATSAPP}`;}});
-    document.getElementById("year").textContent=new Date().getFullYear();
-    renderProducts();renderCart();
-    
-    // Load editable website content from the public API.
+
+    document.getElementById("cartItems").addEventListener("click", event => {
+      const button = event.target.closest("[data-remove]");
+      if (button) removeFromCart(button.dataset.remove);
+    });
+
+    document.getElementById("languageToggle").addEventListener("click", () => {
+      setLanguage(language === "en" ? "bn" : "en");
+    });
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderProducts(btn.dataset.filter);
+      });
+    });
+
+    document.getElementById("cartOpen").addEventListener("click", openCart);
+    document.getElementById("cartClose").addEventListener("click", closeCart);
+    document.getElementById("overlay").addEventListener("click", closeCart);
+
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+      if (!cart.length) {
+        alert(language === "en" ? "Your bag is empty." : "আপনার ব্যাগ খালি।");
+        return;
+      }
+
+      if (SHOP_WHATSAPP.includes("X")) {
+        alert(language === "en"
+          ? "WhatsApp checkout is not configured yet. The shop's official WhatsApp number must be added first."
+          : "হোয়াটসঅ্যাপ চেকআউট চালু করতে দোকানের অফিসিয়াল নম্বর যোগ করতে হবে।");
+        return;
+      }
+
+      const lines = cart.map(p =>
+        `${language === "en" ? p.name : (p.bn || p.name)} × ${p.qty} — ${money(p.price * p.qty)}`
+      ).join("\n");
+
+      const total = cart.reduce((n,p) => n + p.price * p.qty, 0);
+
+      const msg =
+        `PEARL QUEENDOM order\n${lines}\nSubtotal: ${money(total)}\nPlease confirm delivery charge and payment details.`;
+
+      window.open(
+        `https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(msg)}`,
+        "_blank",
+        "noopener"
+      );
+    });
+
+    document.getElementById("contactWhatsApp").addEventListener("click", e => {
+      if (SHOP_WHATSAPP.includes("X")) {
+        e.preventDefault();
+        alert("The official shop WhatsApp number has not been configured yet.");
+      } else {
+        e.currentTarget.href = `https://wa.me/${SHOP_WHATSAPP}`;
+      }
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    renderProducts();
+    renderCart();
+
+    // Load editable content and products from the public API.
     (async function loadWebsiteContent() {
       try {
         const response = await fetch(
@@ -218,15 +375,34 @@
         const result = await response.json();
         const content = result.content || {};
 
+        // Use admin-managed products when at least one product exists.
+        // Otherwise, keep displaying the original sample catalogue.
+        if (Array.isArray(content.products) && content.products.length > 0) {
+          products = content.products.map((p, index) => ({
+            ...p,
+            id: p.id ?? ("PQ-" + index),
+            category: String(p.category || "").toLowerCase(),
+            price: Number(p.price || 0),
+            stock: Number(p.stock || 0)
+          }));
+
+          renderProducts(
+            document.querySelector(".filter-btn.active")?.dataset.filter || "all"
+          );
+        }
+
         if (content.siteName) {
           document.querySelectorAll(".brand-name").forEach(el => {
             el.textContent = content.siteName;
           });
-          document.title = content.siteName + " | A little luxury, delivered across Bangladesh";
+
+          document.title = content.siteName +
+            " | A little luxury, delivered across Bangladesh";
         }
 
         if (content.tagline) {
           const footerText = document.querySelector(".footer-inner > div:first-child > p");
+
           if (footerText) {
             footerText.dataset.en = content.tagline;
             if (language === "en") footerText.textContent = content.tagline;
@@ -235,59 +411,77 @@
 
         if (content.announcement) {
           const announcement = document.querySelector(".announcement");
-          announcement.dataset.en = content.announcement;
-          if (language === "en") announcement.textContent = content.announcement;
+
+          if (announcement) {
+            announcement.dataset.en = content.announcement;
+            if (language === "en") announcement.textContent = content.announcement;
+          }
         }
 
         if (content.heroTitle) {
           const title = document.querySelector(".hero-copy h1");
-          title.dataset.en = content.heroTitle;
-          if (language === "en") title.textContent = content.heroTitle;
+
+          if (title) {
+            title.dataset.en = content.heroTitle;
+            if (language === "en") title.textContent = content.heroTitle;
+          }
         }
-        
+
         if (content.heroEyebrow) {
-  const eyebrow = document.querySelector(".hero-copy .eyebrow");
-  if (eyebrow) {
-    eyebrow.dataset.en = content.heroEyebrow;
-    if (language === "en") eyebrow.textContent = content.heroEyebrow;
-  }
-}
+          const eyebrow = document.querySelector(".hero-copy .eyebrow");
+
+          if (eyebrow) {
+            eyebrow.dataset.en = content.heroEyebrow;
+            if (language === "en") eyebrow.textContent = content.heroEyebrow;
+          }
+        }
 
         if (content.heroText) {
           const description = document.querySelector(".hero-copy p");
-          description.dataset.en = content.heroText;
-          if (language === "en") description.textContent = content.heroText;
+
+          if (description) {
+            description.dataset.en = content.heroText;
+            if (language === "en") description.textContent = content.heroText;
+          }
         }
 
         if (content.heroButtonText) {
-  const button = document.querySelector(".hero-copy .primary-btn");
-  if (button) {
-    button.dataset.en = content.heroButtonText;
-    if (language === "en") button.textContent = content.heroButtonText;
-  }
-}
+          const button = document.querySelector(".hero-copy .primary-btn");
+
+          if (button) {
+            button.dataset.en = content.heroButtonText;
+            if (language === "en") button.textContent = content.heroButtonText;
+          }
+        }
 
         if (content.heroImage) {
           try {
             const imageUrl = new URL(content.heroImage);
-            if (imageUrl.protocol === "https:" || imageUrl.protocol === "http:") {
+
+            if (imageUrl.protocol === "https:") {
               const hero = document.querySelector(".hero-image");
-              hero.style.backgroundImage =
-                'linear-gradient(0deg,rgba(25,22,17,.08),transparent), url("' +
-                imageUrl.href + '")';
-              hero.style.backgroundSize = "cover";
-              hero.style.backgroundPosition = "center";
+
+              if (hero) {
+                hero.style.backgroundImage =
+                  'linear-gradient(0deg,rgba(25,22,17,.08),transparent), url("' +
+                  imageUrl.href + '")';
+
+                hero.style.backgroundSize = "cover";
+                hero.style.backgroundPosition = "center";
+              }
             }
           } catch (imageError) {
             console.warn("Invalid hero image URL", imageError);
           }
         }
 
-        console.log("Website content loaded successfully.");
+        console.log("Website content and products loaded successfully.");
+
       } catch (error) {
         console.warn("Could not load editable website content:", error);
       }
     })();
-  </script>
+</script>
+
 </body>
 </html>
