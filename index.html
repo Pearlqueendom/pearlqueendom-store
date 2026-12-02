@@ -130,6 +130,60 @@
   font-size: 13px;
 }
 
+
+/* Shopping bag tabs */
+.cart-panel {
+  overflow: hidden;
+}
+
+.cart-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.cart-tab {
+  padding: 12px 8px;
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--muted);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.cart-tab.active {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+}
+
+.cart-tab-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.cart-tab-panel {
+  display: none;
+  padding-bottom: 20px;
+}
+
+.cart-tab-panel.active {
+  display: block;
+}
+
+.cart-items {
+  overflow: visible;
+  flex: initial;
+}
+
+.cart-continue {
+  width: 100%;
+  margin-top: 12px;
+}
+
   </style>
 </head>
 <body>
@@ -205,59 +259,114 @@
     <div><h4 data-en="Customer care" data-bn="গ্রাহকসেবা">Customer care</h4><p><a href="#contact" data-en="Contact us" data-bn="যোগাযোগ">Contact us</a><br><span data-en="Delivery across Bangladesh" data-bn="সারা বাংলাদেশে ডেলিভারি">Delivery across Bangladesh</span></p></div>
   </div><div class="copyright">© <span id="year"></span> PEARL QUEENDOM. All rights reserved.</div></footer>
 
-  <div class="overlay" id="overlay"></div><aside class="cart-panel" id="cartPanel" aria-label="Shopping bag">
-    <div class="cart-top"><h2 data-en="Your bag" data-bn="আপনার ব্যাগ">Your bag</h2><button class="close-btn" id="cartClose" aria-label="Close">×</button></div>
-    <div class="cart-items" id="cartItems"><div class="empty" data-en="Your bag is currently empty." data-bn="আপনার ব্যাগ এখন খালি।">Your bag is currently empty.</div></div>
-    <div class="cart-total"><span data-en="Subtotal" data-bn="সাবটোটাল">Subtotal</span><span id="cartTotal">৳0</span></div>
-    <div class="payment-options">
-  <h3 data-en="Choose your payment method" data-bn="পেমেন্ট পদ্ধতি নির্বাচন করুন">Choose your payment method</h3>
+  
+<div class="overlay" id="overlay"></div>
 
-  <label>
-    <input type="radio" name="paymentMethod" value="COD" checked>
-    <span data-en="Cash on Delivery (COD)" data-bn="ক্যাশ অন ডেলিভারি (COD)">Cash on Delivery (COD)</span>
-  </label>
+<aside class="cart-panel" id="cartPanel" aria-label="Shopping bag">
 
-  <label>
-    <input type="radio" name="paymentMethod" value="bKash">
-    <span data-en="bKash" data-bn="বিকাশ">bKash</span>
-  </label>
-
-  <div id="bkashDetails" hidden>
-    <p data-en="Send your payment to this bKash number:" data-bn="এই বিকাশ নম্বরে পেমেন্ট পাঠান:">Send your payment to this bKash number:</p>
-    <strong>01347351431</strong>
-    <p data-en="Enter your bKash Transaction ID (TrxID) below:" data-bn="নিচে আপনার বিকাশ Transaction ID (TrxID) লিখুন:">Enter your bKash Transaction ID (TrxID) below:</p>
-    <input
-      type="text"
-      id="bkashTrxId"
-      placeholder="Enter bKash TrxID"
-      autocomplete="off"
-    >
+  <div class="cart-top">
+    <h2 data-en="Your bag" data-bn="আপনার ব্যাগ">Your bag</h2>
+    <button class="close-btn" id="cartClose" aria-label="Close">×</button>
   </div>
-</div>
 
+  <!-- Shopping Bag and Checkout Tabs -->
+  <div class="cart-tabs">
+    <button type="button" class="cart-tab active" id="bagTab"
+      data-en="Shopping Bag" data-bn="শপিং ব্যাগ">Shopping Bag</button>
 
-<div class="customer-details">
-  <h3 data-en="Customer & Delivery Details" data-bn="গ্রাহক ও ডেলিভারির তথ্য">Customer & Delivery Details</h3>
+    <button type="button" class="cart-tab" id="checkoutTab"
+      data-en="Checkout & Payment" data-bn="চেকআউট ও পেমেন্ট">Checkout & Payment</button>
+  </div>
 
-  <label for="customerName" data-en="Full Name" data-bn="সম্পূর্ণ নাম">Full Name</label>
-  <input type="text" id="customerName" placeholder="Enter your full name" required>
+  <div class="cart-tab-content">
 
-  <label for="customerPhone" data-en="Mobile Number" data-bn="মোবাইল নম্বর">Mobile Number</label>
-  <input type="tel" id="customerPhone" placeholder="01XXXXXXXXX" required>
+    <!-- TAB 1: SHOPPING BAG -->
+    <div class="cart-tab-panel active" id="bagPanel">
 
-  <label for="customerCity" data-en="District / City" data-bn="জেলা / শহর">District / City</label>
-  <input type="text" id="customerCity" placeholder="Enter district or city" required>
+      <div class="cart-items" id="cartItems">
+        <div class="empty" data-en="Your bag is currently empty." data-bn="আপনার ব্যাগ এখন খালি।">Your bag is currently empty.</div>
+      </div>
 
-  <label for="customerAddress" data-en="Full Delivery Address" data-bn="সম্পূর্ণ ডেলিভারি ঠিকানা">Full Delivery Address</label>
-  <textarea id="customerAddress" rows="3" placeholder="House, road, area, landmark..." required></textarea>
+      <div class="cart-total">
+        <span data-en="Subtotal" data-bn="সাবটোটাল">Subtotal</span>
+        <span id="cartTotal">৳0</span>
+      </div>
 
-  <label for="additionalInstructions" data-en="Additional Instructions (Optional)" data-bn="অতিরিক্ত নির্দেশনা (ঐচ্ছিক)">Additional Instructions (Optional)</label>
-  <textarea id="additionalInstructions" rows="2" placeholder="Any special delivery instructions..."></textarea>
-</div>
+      <button type="button" class="primary-btn cart-continue" id="goToCheckout"
+        data-en="Continue to Checkout" data-bn="চেকআউটে এগিয়ে যান">Continue to Checkout</button>
 
-<p class="checkout-note" data-en="You can place your order directly through WhatsApp. Delivery charges will be confirmed before dispatch." data-bn="হোয়াটসঅ্যাপের মাধ্যমে সরাসরি অর্ডার করতে পারবেন। পাঠানোর আগে ডেলিভারি চার্জ নিশ্চিত করা হবে।">You can place your order directly through WhatsApp. Delivery charges will be confirmed before dispatch.</p>
-    <button class="primary-btn" style="width:100%" id="checkoutBtn" data-en="Continue to WhatsApp" data-bn="হোয়াটসঅ্যাপে অর্ডার">Continue to WhatsApp</button>
-  </aside>
+    </div>
+
+    <!-- TAB 2: CHECKOUT & PAYMENT -->
+    <div class="cart-tab-panel" id="checkoutPanel">
+
+      <div class="payment-options">
+
+        <h3 data-en="Choose your payment method" data-bn="পেমেন্ট পদ্ধতি নির্বাচন করুন">Choose your payment method</h3>
+
+        <label>
+          <input type="radio" name="paymentMethod" value="COD" checked>
+          <span data-en="Cash on Delivery (COD)" data-bn="ক্যাশ অন ডেলিভারি (COD)">Cash on Delivery (COD)</span>
+        </label>
+
+        <label>
+          <input type="radio" name="paymentMethod" value="bKash">
+          <span data-en="bKash" data-bn="বিকাশ">bKash</span>
+        </label>
+
+        <div id="bkashDetails" hidden>
+          <p data-en="Send your payment to this bKash number:" data-bn="এই বিকাশ নম্বরে পেমেন্ট পাঠান:">Send your payment to this bKash number:</p>
+
+          <strong>01347351431</strong>
+
+          <p data-en="Enter your bKash Transaction ID (TrxID) below:" data-bn="নিচে আপনার বিকাশ Transaction ID (TrxID) লিখুন:">Enter your bKash Transaction ID (TrxID) below:</p>
+
+          <input
+            type="text"
+            id="bkashTrxId"
+            placeholder="Enter bKash TrxID"
+            autocomplete="off"
+          >
+        </div>
+
+      </div>
+
+      <!-- CUSTOMER AND DELIVERY DETAILS -->
+      <div class="customer-details">
+
+        <h3 data-en="Customer & Delivery Details" data-bn="গ্রাহক ও ডেলিভারির তথ্য">Customer & Delivery Details</h3>
+
+        <label for="customerName" data-en="Full Name" data-bn="সম্পূর্ণ নাম">Full Name</label>
+        <input type="text" id="customerName" placeholder="Enter your full name" required>
+
+        <label for="customerPhone" data-en="Mobile Number" data-bn="মোবাইল নম্বর">Mobile Number</label>
+        <input type="tel" id="customerPhone" placeholder="01XXXXXXXXX" required>
+
+        <label for="customerCity" data-en="District / City" data-bn="জেলা / শহর">District / City</label>
+        <input type="text" id="customerCity" placeholder="Enter district or city" required>
+
+        <label for="customerAddress" data-en="Full Delivery Address" data-bn="সম্পূর্ণ ডেলিভারি ঠিকানা">Full Delivery Address</label>
+        <textarea id="customerAddress" rows="3" placeholder="House, road, area, landmark..." required></textarea>
+
+        <label for="additionalInstructions" data-en="Additional Instructions (Optional)" data-bn="অতিরিক্ত নির্দেশনা (ঐচ্ছিক)">Additional Instructions (Optional)</label>
+        <textarea id="additionalInstructions" rows="2" placeholder="Any special delivery instructions..."></textarea>
+
+      </div>
+
+      <p class="checkout-note"
+        data-en="You can place your order directly through WhatsApp. Delivery charges will be confirmed before dispatch."
+        data-bn="হোয়াটসঅ্যাপের মাধ্যমে সরাসরি অর্ডার করতে পারবেন। পাঠানোর আগে ডেলিভারি চার্জ নিশ্চিত করা হবে।">
+        You can place your order directly through WhatsApp. Delivery charges will be confirmed before dispatch.
+      </p>
+
+      <button class="primary-btn" style="width:100%" id="checkoutBtn"
+        data-en="Continue to WhatsApp" data-bn="হোয়াটসঅ্যাপে অর্ডার">Continue to WhatsApp</button>
+
+    </div>
+
+  </div>
+
+</aside>
   
 <script>
     // Replace with the official shop WhatsApp number when ready.
@@ -420,6 +529,39 @@
 
     bkashDetails.hidden = !isBkash;
   });
+});
+
+  
+function showCartTab(tab) {
+  const bagTab = document.getElementById("bagTab");
+  const checkoutTab = document.getElementById("checkoutTab");
+  const bagPanel = document.getElementById("bagPanel");
+  const checkoutPanel = document.getElementById("checkoutPanel");
+
+  const showBag = tab === "bag";
+
+  bagTab.classList.toggle("active", showBag);
+  checkoutTab.classList.toggle("active", !showBag);
+
+  bagPanel.classList.toggle("active", showBag);
+  checkoutPanel.classList.toggle("active", !showBag);
+}
+
+document.getElementById("bagTab").addEventListener("click", () => {
+  showCartTab("bag");
+});
+
+document.getElementById("checkoutTab").addEventListener("click", () => {
+  showCartTab("checkout");
+});
+
+document.getElementById("goToCheckout").addEventListener("click", () => {
+  if (!cart.length) {
+    alert(language === "en" ? "Your bag is empty." : "আপনার ব্যাগ খালি।");
+    return;
+  }
+
+  showCartTab("checkout");
 });
 
     document.getElementById("cartOpen").addEventListener("click", openCart);
