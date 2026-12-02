@@ -127,6 +127,75 @@
     document.getElementById("contactWhatsApp").addEventListener("click",e=>{if(SHOP_WHATSAPP.includes("X")){e.preventDefault();alert("The official shop WhatsApp number has not been configured yet.");}else{e.currentTarget.href=`https://wa.me/${SHOP_WHATSAPP}`;}});
     document.getElementById("year").textContent=new Date().getFullYear();
     renderProducts();renderCart();
+    
+    // Load editable website content from the public API.
+    (async function loadWebsiteContent() {
+      try {
+        const response = await fetch(
+          "https://pearlqueendom-public-api.pearl-queendom.workers.dev/api/public/content"
+        );
+
+        if (!response.ok) {
+          throw new Error("Content request failed: " + response.status);
+        }
+
+        const result = await response.json();
+        const content = result.content || {};
+
+        if (content.siteName) {
+          document.querySelectorAll(".brand-name").forEach(el => {
+            el.textContent = content.siteName;
+          });
+          document.title = content.siteName + " | A little luxury, delivered across Bangladesh";
+        }
+
+        if (content.tagline) {
+          const footerText = document.querySelector(".footer-inner > div:first-child > p");
+          if (footerText) {
+            footerText.dataset.en = content.tagline;
+            if (language === "en") footerText.textContent = content.tagline;
+          }
+        }
+
+        if (content.announcement) {
+          const announcement = document.querySelector(".announcement");
+          announcement.dataset.en = content.announcement;
+          if (language === "en") announcement.textContent = content.announcement;
+        }
+
+        if (content.heroTitle) {
+          const title = document.querySelector(".hero-copy h1");
+          title.dataset.en = content.heroTitle;
+          if (language === "en") title.textContent = content.heroTitle;
+        }
+
+        if (content.heroText) {
+          const description = document.querySelector(".hero-copy p");
+          description.dataset.en = content.heroText;
+          if (language === "en") description.textContent = content.heroText;
+        }
+
+        if (content.heroImage) {
+          try {
+            const imageUrl = new URL(content.heroImage);
+            if (imageUrl.protocol === "https:" || imageUrl.protocol === "http:") {
+              const hero = document.querySelector(".hero-image");
+              hero.style.backgroundImage =
+                'linear-gradient(0deg,rgba(25,22,17,.08),transparent), url("' +
+                imageUrl.href + '")';
+              hero.style.backgroundSize = "cover";
+              hero.style.backgroundPosition = "center";
+            }
+          } catch (imageError) {
+            console.warn("Invalid hero image URL", imageError);
+          }
+        }
+
+        console.log("Website content loaded successfully.");
+      } catch (error) {
+        console.warn("Could not load editable website content:", error);
+      }
+    })();
   </script>
 </body>
 </html>
