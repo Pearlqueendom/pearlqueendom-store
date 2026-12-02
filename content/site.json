@@ -8,6 +8,17 @@
   "heroButtonText": "",
   "heroImage": "",
   "categories": [],
-  "products": [],
+  "products": [
+    {
+      "id": "PQ-1796245425937",
+      "name": "Test Pearl Earrings",
+      "bn": "টেস্ট পার্ল ইয়াররিং",
+      "category": "earrings",
+      "price": 100,
+      "stock": 1,
+      "tag": "Test",
+      "image": "https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=700&q=85"
+    }
+  ],
   "policies": {}
 }
