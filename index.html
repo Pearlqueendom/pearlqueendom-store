@@ -77,6 +77,59 @@
   letter-spacing: .06em;
   font-size: 9px;
 }
+
+/* Customer and delivery form */
+.cart-panel {
+  overflow-y: auto;
+}
+
+.customer-details {
+  padding: 12px 0;
+}
+
+.customer-details h3 {
+  font-size: 21px;
+  margin: 8px 0 16px;
+}
+
+.customer-details label {
+  display: block;
+  font-size: 12px;
+  margin: 12px 0 6px;
+  color: var(--ink);
+}
+
+.customer-details input,
+.customer-details textarea,
+#bkashDetails input {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  border-radius: 3px;
+}
+
+.customer-details textarea {
+  resize: vertical;
+}
+
+.payment-options {
+  padding: 12px 0;
+}
+
+.payment-options h3 {
+  font-size: 21px;
+}
+
+.payment-options label {
+  display: block;
+  margin: 10px 0;
+  font-size: 13px;
+}
+
   </style>
 </head>
 <body>
@@ -374,16 +427,30 @@
     document.getElementById("overlay").addEventListener("click", closeCart);
 
     
+
 document.getElementById("checkoutBtn").addEventListener("click", () => {
   if (!cart.length) {
     alert(language === "en" ? "Your bag is empty." : "আপনার ব্যাগ খালি।");
     return;
   }
 
+  const customerName = document.getElementById("customerName").value.trim();
+  const customerPhone = document.getElementById("customerPhone").value.trim();
+  const customerCity = document.getElementById("customerCity").value.trim();
+  const customerAddress = document.getElementById("customerAddress").value.trim();
+  const additionalInstructions = document.getElementById("additionalInstructions").value.trim();
+
+  if (!customerName || !customerPhone || !customerCity || !customerAddress) {
+    alert(language === "en"
+      ? "Please complete all required customer and delivery details."
+      : "অনুগ্রহ করে গ্রাহক ও ডেলিভারির সব প্রয়োজনীয় তথ্য পূরণ করুন।");
+    return;
+  }
+
   if (SHOP_WHATSAPP.includes("X")) {
     alert(language === "en"
-      ? "WhatsApp checkout is not configured yet. The shop's official WhatsApp number must be added first."
-      : "হোয়াটসঅ্যাপ চেকআউট চালু করতে দোকানের অফিসিয়াল নম্বর যোগ করতে হবে।");
+      ? "WhatsApp checkout is not configured yet."
+      : "হোয়াটসঅ্যাপ চেকআউট এখনো চালু করা হয়নি।");
     return;
   }
 
@@ -412,7 +479,17 @@ document.getElementById("checkoutBtn").addEventListener("click", () => {
     : "Payment: Cash on Delivery (COD)";
 
   const msg =
-    `PEARL QUEENDOM order\n${lines}\nSubtotal: ${money(total)}\n${paymentLine}\nPlease confirm delivery charge before dispatch.`;
+    `PEARL QUEENDOM ORDER\n\n` +
+    `CUSTOMER DETAILS\n` +
+    `Full Name: ${customerName}\n` +
+    `Mobile Number: ${customerPhone}\n` +
+    `District / City: ${customerCity}\n` +
+    `Delivery Address: ${customerAddress}\n` +
+    `Additional Instructions: ${additionalInstructions || "None"}\n\n` +
+    `ORDER DETAILS\n${lines}\n` +
+    `Subtotal: ${money(total)}\n\n` +
+    `${paymentLine}\n\n` +
+    `Please confirm delivery charges before dispatch.`;
 
   window.open(
     `https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(msg)}`,
