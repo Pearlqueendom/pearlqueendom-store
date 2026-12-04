@@ -7,9 +7,52 @@
   "heroText": "",
   "heroButtonText": "",
   "heroImage": "",
-  "categories": [],
+  "categories": [
+    {
+      "id": "earrings",
+      "name": "Earrings",
+      "bn": "কানের দুল",
+      "image": ""
+    },
+    {
+      "id": "necklaces",
+      "name": "Necklaces",
+      "bn": "নেকলেস",
+      "image": ""
+    },
+    {
+      "id": "bracelets",
+      "name": "Bracelets",
+      "bn": "ব্রেসলেট",
+      "image": ""
+    },
+    {
+      "id": "sets",
+      "name": "Jewellery Sets",
+      "bn": "জুয়েলারি সেট",
+      "image": ""
+    },
+    {
+      "id": "choker",
+      "name": "Choker",
+      "bn": "চোকার",
+      "image": ""
+    },
+    {
+      "id": "finger-ring",
+      "name": "Finger Ring",
+      "bn": "আংটি",
+      "image": ""
+    },
+    {
+      "id": "clutch",
+      "name": "Clutch",
+      "bn": "ক্লাচ",
+      "image": ""
+    }
+  ],
   "products": [],
   "policies": {},
-  "contactPhone": "+8801347351431",
-  "contactEmail": "hello@pearlqueendom.com"
+  "contactPhone": "",
+  "contactEmail": ""
 }
