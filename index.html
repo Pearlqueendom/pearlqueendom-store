@@ -244,7 +244,16 @@
         <div class="service"><div class="symbol">♡</div><h3 data-en="Personal assistance" data-bn="ব্যক্তিগত সহযোগিতা">Personal assistance</h3><p data-en="Need help choosing? Contact us and we will be happy to assist." data-bn="পছন্দ করতে সাহায্য দরকার? আমাদের সঙ্গে যোগাযোগ করুন।">Need help choosing? Contact us and we will be happy to assist.</p></div>
       </div>
     </section>
-    <section class="newsletter" id="contact"><span class="eyebrow" data-en="LET'S KEEP IN TOUCH" data-bn="যোগাযোগ রাখুন">LET'S KEEP IN TOUCH</span><h2 data-en="A little note from us." data-bn="আমাদের সঙ্গে থাকুন।">A little note from us.</h2><p data-en="For product enquiries and orders, connect with PEARL QUEENDOM." data-bn="পণ্য সম্পর্কে জানতে বা অর্ডার করতে PEARL QUEENDOM-এর সঙ্গে যোগাযোগ করুন।">For product enquiries and orders, connect with PEARL QUEENDOM.</p><a class="primary-btn" id="contactWhatsApp" href="#" data-en="Contact on WhatsApp" data-bn="হোয়াটসঅ্যাপে যোগাযোগ">Contact on WhatsApp</a></section>
+    <section class="newsletter" id="contact"><span class="eyebrow" data-en="LET'S KEEP IN TOUCH" data-bn="যোগাযোগ রাখুন">LET'S KEEP IN TOUCH</span><h2 data-en="A little note from us." data-bn="আমাদের সঙ্গে থাকুন।">A little note from us.</h2><p data-en="For product enquiries and orders, connect with PEARL QUEENDOM." data-bn="পণ্য সম্পর্কে জানতে বা অর্ডার করতে PEARL QUEENDOM-এর সঙ্গে যোগাযোগ করুন।">For product enquiries and orders, connect with PEARL QUEENDOM.</p><div id="publicContactDetails" style="margin-top:22px;line-height:2;" hidden>
+  <p>
+    <span data-en="Call us: " data-bn="ফোন করুন:">Call us: </span>
+    <a id="publicContactPhone" href=""></a>
+  </p>
+  <p>
+    <span data-en="Email us: " data-bn="ইমেইল করুন:">Email us: </span>
+    <a id="publicContactEmail" href=""></a>
+  </p>
+</div></section>
   </main>
 
   <footer class="footer"><div class="footer-inner">
@@ -641,15 +650,6 @@ document.getElementById("checkoutBtn").addEventListener("click", () => {
   );
 });
 
-    document.getElementById("contactWhatsApp").addEventListener("click", e => {
-      if (SHOP_WHATSAPP.includes("X")) {
-        e.preventDefault();
-        alert("The official shop WhatsApp number has not been configured yet.");
-      } else {
-        e.currentTarget.href = `https://wa.me/${SHOP_WHATSAPP}`;
-      }
-    });
-
     document.getElementById("year").textContent = new Date().getFullYear();
 
     renderProducts();
@@ -668,6 +668,26 @@ document.getElementById("checkoutBtn").addEventListener("click", () => {
 
         const result = await response.json();
         const content = result.content || {};
+
+        // Display contact details saved through the Admin Portal.
+const contactPhone = String(content.contactPhone || "").trim();
+const contactEmail = String(content.contactEmail || "").trim();
+
+const phoneLink = document.getElementById("publicContactPhone");
+const emailLink = document.getElementById("publicContactEmail");
+const contactDetails = document.getElementById("publicContactDetails");
+
+if (phoneLink && contactDetails && /^[+\d\s()-]+$/.test(contactPhone) && /\d{7,}/.test(contactPhone)) {
+  phoneLink.textContent = contactPhone;
+  phoneLink.href = "tel:" + contactPhone.replace(/[^\d+]/g, "");
+  contactDetails.hidden = false;
+}
+
+if (emailLink && contactDetails && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail)) {
+  emailLink.textContent = contactEmail;
+  emailLink.href = "mailto:" + contactEmail;
+  contactDetails.hidden = false;
+}
 
         // Use admin-managed products when at least one product exists.
         // Otherwise, keep displaying the original sample catalogue.
