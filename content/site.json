@@ -8,7 +8,18 @@
   "heroButtonText": "",
   "heroImage": "",
   "categories": [],
-  "products": [],
+  "products": [
+    {
+      "id": "PQ-1796422643996",
+      "name": "Moizonite & Ruby Stone Necklace",
+      "bn": "",
+      "category": "Necklace",
+      "price": 16000,
+      "stock": 1,
+      "tag": "Limited",
+      "image": "https://ik.imagekit.io/pearlqueendom23/BB1011/pp19000/BB1011_pp19000_=16500"
+    }
+  ],
   "policies": {},
   "contactPhone": "+8801347351431",
   "contactEmail": "hello@pearlqueendom.com"
