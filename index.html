@@ -682,22 +682,23 @@
       `).join("");
     }
 
-    function addToCart(id) {
-      const p = products.find(x => String(x.id) === String(id));
-      if (!p) return;
+    
+function addToCart(id) {
+  const p = products.find(x => String(x.id) === String(id));
+  if (!p) return;
 
-      const found = cart.find(x => String(x.id) === String(id));
+  const found = cart.find(x => String(x.id) === String(id));
 
-      if (found) {
-        found.qty++;
-      } else {
-        cart.push({...p, qty:1});
-      }
+  if (found) {
+    found.qty++;
+  } else {
+    cart.push({...p, qty:1});
+  }
 
-      renderCart();
-      openCart();
-    }
-
+  renderCart();
+  openCart();
+}
+  
     function renderCart() {
       document.getElementById("cartCount").textContent =
         cart.reduce((n,p) => n + p.qty, 0);
@@ -1033,13 +1034,12 @@ if (emailLink && contactDetails && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmai
         }
 
         if (content.tagline) {
-          const footerText = document.querySelector(".footer-inner > div:first-child > p");
+  const footerText = document.querySelector(".footer .footer-brand .brand-tag");
 
-          if (footerText) {
-            footerText.dataset.en = content.tagline;
-            if (language === "en") footerText.textContent = content.tagline;
-          }
-        }
+  if (footerText) {
+    footerText.textContent = content.tagline;
+  }
+}
 
         if (content.announcement) {
           const announcement = document.querySelector(".announcement");
