@@ -9,6 +9,12 @@
   "heroImage": "",
   "categories": [
     {
+      "id": "occasional-offer",
+      "name": "Occasional Offer",
+      "bn": "বিশেষ অফার",
+      "image": ""
+    },
+    {
       "id": "earrings",
       "name": "Earrings",
       "bn": "কানের দুল",
@@ -27,9 +33,9 @@
       "image": ""
     },
     {
-      "id": "sets",
-      "name": "Jewellery Sets",
-      "bn": "জুয়েলারি সেট",
+      "id": "bridal-sets",
+      "name": "Bridal Sets",
+      "bn": "ব্রাইডাল সেট",
       "image": ""
     },
     {
