@@ -51,7 +51,18 @@
       "image": ""
     }
   ],
-  "products": [],
+  "products": [
+    {
+      "id": "PQ-1796503074088",
+      "name": "Stone Sitahar",
+      "bn": "স্টোন সীতাহার",
+      "category": "necklaces",
+      "price": 16000,
+      "stock": 1,
+      "tag": "",
+      "image": "https://ik.imagekit.io/pearlqueendom23/BB1011/pp19000/Stone%20Sitahar_16000?updatedAt=1796502427190"
+    }
+  ],
   "policies": {},
   "contactPhone": "",
   "contactEmail": ""
