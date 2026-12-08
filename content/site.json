@@ -77,6 +77,16 @@
       "stock": 1,
       "tag": "Bestseller",
       "image": "https://ik.imagekit.io/pearlqueendom23/AH9020%20pp1500/Bracelet%20Multi%20_1500?updatedAt=1796505993325"
+    },
+    {
+      "id": "PQ-1796755527211",
+      "name": "Bracelet Red Stone",
+      "bn": "ব্রেসলেট রেড স্টোন",
+      "category": "bracelets",
+      "price": 1200,
+      "stock": 2,
+      "tag": "Bestseller",
+      "image": "https://ik.imagekit.io/pearlqueendom23/AH9020%20pp1500/BRACELET%20Red%20Stone%20PQBCLT1.2K.jpg"
     }
   ],
   "policies": {},
