@@ -167,6 +167,16 @@
       "stock": 2,
       "tag": "New",
       "image": "https://ik.imagekit.io/pearlqueendom/Necklace%20(Real%20Stone%20Pink)%20PQ2KNLp"
+    },
+    {
+      "id": "PQ-1797106485751",
+      "name": "Necklace (Real Stone Brown) PQ2KNLb",
+      "bn": "",
+      "category": "necklaces",
+      "price": 2000,
+      "stock": 1,
+      "tag": "New",
+      "image": "https://ik.imagekit.io/pearlqueendom/Necklace%20(Real%20Stone%20Brown)%20PQ2KNLb"
     }
   ],
   "policies": {},
